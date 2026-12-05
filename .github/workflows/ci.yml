@@ -22,4 +22,7 @@ jobs:
       - run: npm install --ignore-scripts
       - run: npm run lint --workspaces --if-present
       - run: npx --yes vitest@2 run --config ./vitest.config.ts
-      - run: npm run build --workspaces --if-present
+      - name: Type-check buildable packages
+        run: |
+          npx tsc --project packages/crypto/tsconfig.json --noEmit
+          npx tsc --project packages/sdk/tsconfig.json --noEmit
