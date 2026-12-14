@@ -15,8 +15,6 @@
  * - Routing: https://developers.cloudflare.com/workers/configuration/routing/
  */
 
-import { AgentAppValidator, AgentAppManifest, AgentAppValidationResult } from './validator';
-
 export interface CloudflareConfig {
   // Core config
   name: string;
@@ -215,8 +213,9 @@ export class CloudflareValidator {
           recommendations.push('Use SQLite-backed Durable Objects (new_sqlite_classes) for zero-latency storage');
         }
       }
-      
-      // 3. D1 Databases
+    }
+
+    // 3. D1 Databases
       if (config.d1_databases) {
         for (const db of config.d1_databases) {
           if (!db.binding) {
@@ -375,7 +374,7 @@ export class CloudflareValidator {
       // 8. Variables / Secrets
       if (config.vars) {
         const sensitiveKeys = ['SECRET', 'SECRET_KEY', 'PRIVATE_KEY', 'TOKEN', 'PASSWORD', 'API_KEY'];
-        for (const [key, value] of Object.entries(config.vars)) {
+        for (const key of Object.keys(config.vars)) {
           const upperKey = key.toUpperCase();
           if (sensitiveKeys.some(k => upperKey.includes(k))) {
             warnings.push(`Variable "${key}" may contain secrets; use wrangler secret put instead`);
@@ -416,9 +415,9 @@ export class CloudflareValidator {
         errors,
         warnings,
         recommendations,
-        riskScore: Math.min(100, riskScore),
+        riskScore: riskScoreClamped,
       };
-    }
+  }
   
   /**
    * Validates Cloudflare configuration from app manifest
