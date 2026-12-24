@@ -3,7 +3,7 @@
   "description": "Open-source framework for building AI agents on Pi Network",
   "version": "0.1.0",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.0.0"
   },
   "keywords": [
     "ai-agents",
