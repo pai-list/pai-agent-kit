@@ -10,12 +10,13 @@
 |-----------|--------|-------|
 | **Spec** | ✅ Ratified | PPP protocol v1.0-draft |
 | **AgentAppValidator** | ✅ **Production** | Risk-scoring, sandbox enforcement, Pi app validation |
-| **Crypto (Ed25519/JCS)** | ✅ **Production** | Sovereign key derivation, signing, JCS canonicalization |
-| **AxiomSDK** | ✅ **Production** | Passport, DID, TrustScore, Skills API wrapper |
+| **Crypto (Ed25519/JCS)** | ➡️ Moved to `pai-core` | Canonical `@axiomid/crypto` lives in `pai-list/pai-core` |
+| **AxiomSDK** | ➡️ Moved to `pai-core` | Canonical `@axiomid/sdk` lives in `pai-list/pai-core` |
 | **Agent Runtime** | 🔄 **In Progress** | PPP message loop, skill execution, transport |
 | **PPP Runtime** | 🔄 **In Progress** | Encoder/decoder, receipt signer, router |
 | **Pi SDK Package** | ⏳ **Planned** | Port AxiomID Pi SDK logic (initSandbox, auth, payments, native features) |
-| **Identity / Verify / Wallet / Payments / Skills** | ⏳ **Planned** | Package scaffolding only |
+| **Identity / Verify / Wallet** | ➡️ Moved to `pai-core` | Canonical `@pai/identity`, `@pai/verify`, `@pai/wallet` live in `pai-list/pai-core` |
+| **Skills** | ⏳ **Planned** | Package scaffolding only |
 
 ---
 
@@ -24,16 +25,14 @@
 | Package | Status | Description |
 |---------|--------|-------------|
 | `@axiomid/agent-app-models` | ✅ **Production** | Manifest types, JSON schemas, **AgentAppValidator** (risk scoring, sandbox enforcement) |
-| `@axiomid/crypto` | ✅ **Production** | Ed25519 derivation, JCS canonical JSON, signing/verification |
-| `@axiomid/sdk` | ✅ **Production** | AxiomID REST wrapper (Passport, DID, TrustScore, Skills) |
 | `@pai/core` | 🔄 **In Progress** | Agent runtime, PPP message loop, skill execution |
-| `@axiomid/pi-sdk` | ⏳ **Planned** | Pi SDK init, sandbox detection, auth, payments, native features |
-| `@pai/identity` | ⏳ **Planned** | DIDs + OpenIdentity manifests |
-| `@pai/verify` | ⏳ **Planned** | PiVerify human verification |
-| `@pai/wallet` | ⏳ **Planned** | Pi wallet agent tools |
-| `@pai/payments` | ⏳ **Planned** | Pi Network payments |
 | `@pai/skills` | ⏳ **Planned** | Composable skill loader |
-| `@pai/verify` | ⏳ **Planned** | PiVerify KYC for agents |
+| `@axiomid/crypto` | ➡️ Canonical in `pai-core` | Maintained in `pai-list/pai-core` (`packages/crypto`) |
+| `@axiomid/sdk` | ➡️ Canonical in `pai-core` | Maintained in `pai-list/pai-core` (`packages/sdk`) |
+| `@pai/identity` | ➡️ Canonical in `pai-core` | Maintained in `pai-list/pai-core` (`packages/identity`) |
+| `@pai/verify` | ➡️ Canonical in `pai-core` | Maintained in `pai-list/pai-core` (`packages/verify`) |
+| `@pai/wallet` | ➡️ Canonical in `pai-core` | Maintained in `pai-list/pai-core` (`packages/wallet`) |
+| `@axiomid/pi-sdk` | ⏳ **Planned** | Pi SDK init, sandbox detection, auth, payments, native features |
 
 ---
 
