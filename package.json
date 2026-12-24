@@ -27,5 +27,8 @@
   },
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
 }
